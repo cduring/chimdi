@@ -1,4 +1,4 @@
-import { LinkedInIcon, GitHubIcon } from "./Icons";
+import { LinkedInIcon, GitHubIcon, DownloadIcon } from "./Icons";
 
 export default function Hero() {
   return (
@@ -87,6 +87,13 @@ export default function Hero() {
               className="flex gap-2 items-center px-5 py-2.5 text-xs font-semibold text-white rounded-full border transition-all duration-200 md:px-6 md:py-3 md:text-sm border-white/15 hover:border-white/40 hover:bg-white/5"
             >
               <GitHubIcon /> GitHub
+            </a>
+            <a
+              href="/1_Resume_CDuring_Generic_2027.pdf"
+              download="Chimdi_During_Resume.pdf"
+              className="flex gap-2 items-center px-5 py-2.5 text-xs font-semibold text-white rounded-full border transition-all duration-200 md:px-6 md:py-3 md:text-sm border-white/15 hover:border-white/40 hover:bg-white/5"
+            >
+              <DownloadIcon /> Resume
             </a>
             <a
               href="#contact"

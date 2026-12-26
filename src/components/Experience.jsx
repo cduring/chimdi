@@ -2,26 +2,58 @@ import FadeSection from "./FadeSection";
 
 const experiences = [
   {
-    company: "Canonical Labs",
-    role: "Full Stack Software Engineer",
-    period: "Jan 2026 – Present",
+    company: "Bentley Systems",
+    role: "Software Developer Intern",
+    period: "Jun 2026 – Aug 2026",
     location: "Toronto, ON",
     bullets: [
-      "Engineering secure enterprise-grade FinTech workflows integrating Stripe API with Canonical's Shield SDK, surfacing enriched device and session metadata to Stripe Radar for fraud detection",
-      "Maintaining FastAPI REST endpoints with Python & SQLAlchemy, keeping 90% unit test coverage on critical payment and security paths",
-      "Participating in CI/CD pipelines using GitHub Actions to automate testing and deployment",
+      "Expanded automated test coverage for Substation+, a cloud-based 2D/3D application for designing electrical substations, authoring TypeScript unit tests that brought eight core design classes to 97% coverage",
+      "Diagnosed and resolved defects across the design application, tracing failures surfaced by new tests and QA back through the TypeScript codebase and shipping fixes ahead of release builds",
     ],
-    tags: ["Python", "FastAPI", "Stripe API", "SQLAlchemy", "CI/CD"],
-    current: true,
+    tags: ["TypeScript", "Unit Testing", "Debugging"],
+    current: false,
+  },
+  {
+    company: "Hudson River Trading",
+    role: "Inside HRT Software Engineering Participant",
+    period: "May 2026",
+    location: "New York City, NY",
+    bullets: [
+      "Selected as 1 of 16 second-year students for Inside HRT, Hudson River Trading's competitive three-day immersive program (Software Engineering track) exploring software engineering and quantitative research at a leading algorithmic trading firm",
+    ],
+    tags: ["Software Engineering", "Quantitative Research"],
+    current: false,
+  },
+  {
+    company: "Canonical Labs",
+    link: "https://www.gocanonical.com/blog/shield-stripe-integration-guide",
+    role: "Full Stack Software Engineer Co-op",
+    period: "Jan 2026 – May 2026",
+    location: "Toronto, ON",
+    bullets: [
+      "Built a full-stack Hosted Checkout Page end-to-end, developing a merchant configuration dashboard and Stripe-integrated UI in TypeScript and SvelteKit, and implementing FastAPI endpoints, SQLAlchemy queries, Alembic migrations, and a PostgreSQL backend in Python",
+      "Engineered secure, enterprise-grade FinTech workflows by integrating the Stripe API with Canonical's Shield SDK, surfacing device and session-level metadata to Stripe Radar to improve fraud detection accuracy without impacting conversion rates",
+    ],
+    tags: [
+      "TypeScript",
+      "SvelteKit",
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Stripe API",
+    ],
+    current: false,
   },
   {
     company: "Generis Group",
-    role: "Web Developer",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7368613675445784576/",
+    role: "Web Developer Intern",
     period: "May 2025 – Aug 2025",
     location: "Toronto, ON",
     bullets: [
-      "Built and deployed Genie — an AI-powered customer service chatbot — using Python, FastAPI, JavaScript, and OpenAI's API, contributing to a 10% increase in access requests and 5% rise in inbound sales",
-      "Automated routine updates for 18+ event websites with scheduled scripts and improved SEO performance across microsites",
+      "Developed and deployed an LLM-powered customer service chatbot – Genie – using Python, FastAPI, JavaScript, and OpenAI's API, improving user engagement on event websites and contributing to a 10% increase in access requests and a 5% rise in inbound sales",
+      "Automated routine updates for 18+ event websites and microsites with scheduled scripts, and collaborated with team members to improve user experience and enhance SEO performance",
     ],
     tags: ["Python", "FastAPI", "JavaScript", "OpenAI", "SEO"],
     current: false,
@@ -61,7 +93,7 @@ export default function Experience() {
               <FadeSection key={i}>
                 <div className="relative md:pl-12">
                   {/* Timeline dot */}
-                  <div className="flex hidden absolute left-0 top-2 justify-center items-center ml-0 w-7 h-7 rounded-full border-2 border-blue-500 -translate-x-1/2 md:block bg-navy-950">
+                  <div className="hidden absolute left-3 top-2 justify-center items-center w-7 h-7 rounded-full border-2 border-blue-500 -translate-x-1/2 md:flex bg-navy-950">
                     <div
                       className={`w-2.5 h-2.5 rounded-full ${exp.current ? "bg-blue-400 animate-pulse" : "bg-blue-700"}`}
                     />
@@ -74,7 +106,18 @@ export default function Experience() {
                           {exp.role}
                         </h3>
                         <p className="text-sm font-medium text-blue-400">
-                          {exp.company}
+                          {exp.link ? (
+                            <a
+                              href={exp.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:underline"
+                            >
+                              {exp.company}
+                            </a>
+                          ) : (
+                            exp.company
+                          )}
                         </p>
                       </div>
                       <div className="text-right">

@@ -1,5 +1,5 @@
 import FadeSection from "./FadeSection";
-import { LinkedInIcon, GitHubIcon, EmailIcon } from "./Icons";
+import { LinkedInIcon, GitHubIcon, EmailIcon, DownloadIcon } from "./Icons";
 
 export default function Contact() {
   return (
@@ -41,6 +41,13 @@ export default function Contact() {
               className="flex gap-2 items-center text-sm text-gray-400 transition-colors hover:text-white"
             >
               <GitHubIcon /> GitHub
+            </a>
+            <a
+              href="/1_Resume_CDuring_Generic_2027.pdf"
+              download="Chimdi_During_Resume.pdf"
+              className="flex gap-2 items-center text-sm text-gray-400 transition-colors hover:text-white"
+            >
+              <DownloadIcon /> Resume
             </a>
           </div>
         </FadeSection>
